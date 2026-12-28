@@ -5,11 +5,16 @@ name = "pypi"
 
 [packages]
 requests = "*"
-langchain = "*"
+langchain-classic = ">=1.1,<2"
+langchain-community = ">=0.4.2,<0.5"
+langchain-core = ">=1.9.7,<2"
+langchain-openai = ">=1.8.11,<2"
+pydantic = ">=2,<3"
+httpx2 = ">=2.12,<3"
 black = "*"
 openai = "*"
 google-search-results = "*"
-tweepy = "*"
+xdk = ">=0.19,<1"
 flask = "*"
 
 [dev-packages]

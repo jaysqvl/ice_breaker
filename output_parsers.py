@@ -1,6 +1,6 @@
 from typing import List
 
-from langchain.output_parsers import PydanticOutputParser
+from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import BaseModel, Field
 
 
@@ -30,4 +30,4 @@ class TopicOfInterest(BaseModel):
 
 summary_parser = PydanticOutputParser(pydantic_object=Summary)
 ice_breaker_parser = PydanticOutputParser(pydantic_object=IceBreaker)
-topics_of_interest_parser = PydanticOutputParser(pydantic_object=IceBreaker)
+topics_of_interest_parser = PydanticOutputParser(pydantic_object=TopicOfInterest)
