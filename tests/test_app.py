@@ -9,10 +9,6 @@ import requests
 OFFLINE_PROVIDER_ENV = {
     "OPENAI_API_KEY": "offline-test",
     "TWITTER_BEARER_TOKEN": "offline-test",
-    "TWITTER_API_KEY": "offline-test",
-    "TWITTER_API_SECRET": "offline-test",
-    "TWITTER_ACCESS_TOKEN": "offline-test",
-    "TWITTER_ACCESS_SECRET": "offline-test",
 }
 
 with patch.dict(os.environ, OFFLINE_PROVIDER_ENV):

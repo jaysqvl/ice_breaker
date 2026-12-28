@@ -1,14 +1,14 @@
 from tools.tools import get_profile_url
 
-from langchain import PromptTemplate
-from langchain.chat_models import ChatOpenAI
+from langchain_core.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
 
-from langchain.agents import initialize_agent, Tool
-from langchain.agents import AgentType
+from langchain_classic.agents import AgentType, initialize_agent
+from langchain_core.tools import Tool
 
 
 def lookup(name: str) -> str:
-    llm = ChatOpenAI(temperature=0, model_name="gpt-3.5-turbo")
+    llm = ChatOpenAI(temperature=0, model="gpt-3.5-turbo")
 
     template = """given the full name {name_of_person} I want you to get it me a link to their Linkedin profile page.
                           Your answer should contain only a URL"""
@@ -26,6 +26,8 @@ def lookup(name: str) -> str:
     prompt_template = PromptTemplate(
         input_variables=["name_of_person"], template=template
     )
-    linkedin_username = agent.run(prompt_template.format_prompt(name_of_person=name))
+    linkedin_username = agent.invoke(
+        {"input": prompt_template.format(name_of_person=name)}
+    )["output"]
 
     return linkedin_username

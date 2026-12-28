@@ -20,13 +20,8 @@ To run this project, you will need to add the following environment variables to
 
 `SERPAPI_API_KEY`
 
-`TWITTER_API_KEY`
+`TWITTER_BEARER_TOKEN` (app-only bearer token for the existing X API v2 read requests)
 
-`TWITTER_API_SECRET`
-
-`TWITTER_ACCESS_TOKEN`
-
-`TWITTER_ACCESS_SECRET`
 ## Run Locally
 
 Clone the project

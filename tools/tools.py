@@ -1,4 +1,4 @@
-from langchain.utilities import SerpAPIWrapper
+from langchain_community.utilities import SerpAPIWrapper
 
 
 class CustomSerpAPIWrapper(SerpAPIWrapper):
@@ -29,8 +29,10 @@ class CustomSerpAPIWrapper(SerpAPIWrapper):
             and "description" in res["knowledge_graph"].keys()
         ):
             toret = res["knowledge_graph"]["description"]
-        elif "snippet" in res["organic_results"][0].keys():
-            toret = res["organic_results"][0]["link"]
+        elif res.get("organic_results") and "snippet" in res["organic_results"][0]:
+            toret = (
+                res["organic_results"][0].get("link") or "No good search result found"
+            )
 
         else:
             toret = "No good search result found"
